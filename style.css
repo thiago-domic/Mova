@@ -1,0 +1,468 @@
+/* ======================================================= */
+/* CRIATIVOS MOVA (V13 - PERFORMANCE & RESPONSIVIDADE)     */
+/* Estética: Alto Contraste, Geometria e Originalidade     */
+/* ======================================================= */
+
+/* ------------------------------------------------------- */
+/* 1. VARIÁVEIS E BASE */
+/* ------------------------------------------------------- */
+:root {
+  --preto-base: #000000;
+  --fundo-dark: #0d0d0d;
+  --verde-acento: #36472a;
+  --bege-claro: #ffe1d0;
+  --branco: #ffffff;
+  --cinza-texto: #eaeaea; /* Adicionado para consistência */
+
+  --fonte-titulo: 'Monda', sans-serif;
+  --fonte-texto: 'Poppins', sans-serif; 
+
+  --transicao-rapida: all 0.2s ease-out; /* Ajuste para transição mais responsiva */
+  --transicao-lenta: all 0.4s ease-out;
+  --sombra-sutil: 0 5px 20px rgba(0, 0, 0, 0.7);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--fundo-dark);
+  color: var(--branco);
+  font-family: var(--fonte-texto);
+  padding-top: 80px;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility; /* Melhoria na renderização de texto */
+}
+
+p { line-height: 1.8; font-weight: 300; }
+a { text-decoration: none; color: inherit; transition: var(--transicao-rapida); }
+
+/* Melhoria na acessibilidade: Focus visível */
+a:focus-visible, .modal-trigger:focus-visible, .menu-toggle:focus-visible {
+    outline: 3px solid var(--verde-acento);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ------------------------------------------------------- */
+/* 2. NAVBAR FIXA (NOVA VERSÃO) */
+/* ------------------------------------------------------- */
+
+.header-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar {
+    width: 100%;
+    /* Fundo Sólido: A principal correção para o vazamento de conteúdo */
+    background: var(--preto-base); /* #000000 */
+    border-bottom: 2px solid transparent; /* Começa transparente */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5%; /* Mais padding vertical para um visual premium */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    transition: background 0.4s ease, border-bottom 0.4s ease, padding 0.3s ease;
+}
+
+/* Efeito de Scroll: Navbar Fica Mais Fina e com Borda de Destaque */
+.navbar.scrolled { 
+    padding: 10px 5%; /* Fica um pouco mais fina ao rolar */
+    border-bottom-color: var(--verde-acento);
+}
+
+.navbar-logo img { 
+    height: 48px; /* Tamanho ajustado */
+    transition: var(--transicao-rapida); 
+}
+
+.navbar-links {
+    display: flex; 
+    list-style: none; 
+    gap: 30px; 
+    align-items: center;
+}
+
+.navbar-links li a {
+    font-weight: 500;
+    text-transform: uppercase;
+    position: relative;
+    padding: 8px 0;
+    color: var(--bege-claro);
+}
+
+.navbar-links li a:hover { 
+    color: var(--verde-acento); 
+}
+
+/* Sublinhado: Estilo mais limpo */
+.navbar-links li a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--verde-acento);
+    transition: width 0.3s ease-out, transform 0.3s ease-out;
+    transform: translateX(-50%);
+}
+
+.navbar-links li a:hover::after { 
+    width: 100%; 
+}
+
+/* Botão de Contato (CTA) dentro da Navbar */
+.btn-cta-nav {
+    background: var(--verde-acento);
+    color: var(--branco) !important;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: var(--transicao-rapida);
+    margin-left: 10px;
+}
+
+.btn-cta-nav:hover {
+    background: #4a613a; /* Tom mais escuro */
+    box-shadow: 0 0 15px rgba(54, 71, 42, 0.8);
+}
+
+/* Menu hamburguer (mobile) */
+.menu-toggle {
+    display: none; /* Escondido por padrão no desktop */
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    z-index: 1001;
+}
+
+.menu-toggle span {
+    height: 3px;
+    width: 100%;
+    background: var(--bege-claro);
+    border-radius: 2px;
+    transition: var(--transicao-rapida);
+    transform-origin: left center;
+}
+
+/* Animação X do Menu (mantida, pois é eficaz) */
+.menu-toggle.active span:nth-child(1) { transform: rotate(45deg); width: 120%; }
+.menu-toggle.active span:nth-child(2) { opacity: 0; transform: translateX(-10px); }
+.menu-toggle.active span:nth-child(3) { transform: rotate(-45deg); width: 120%; }
+
+
+/* Responsividade - Mobile (A partir de 900px) */
+@media (max-width: 900px) {
+    .navbar { padding: 12px 5%; }
+    .navbar-logo img { height: 40px; }
+    
+    .navbar-links { 
+        display: none; 
+        flex-direction: column; 
+        gap: 25px; 
+        background: rgba(0,0,0,0.98); 
+        position: fixed; 
+        top: 64px; /* Ajuste para a nova altura da navbar */
+        left: 0; 
+        width: 100%; 
+        padding: 40px 5% 30px; 
+        box-shadow: 0 10px 20px rgba(0,0,0,0.7);
+        transform: translateY(-100%); 
+        transition: transform 0.4s ease-out;
+    }
+    
+    .navbar-links.active { 
+        display: flex;
+        transform: translateY(0);
+    }
+    
+    .menu-toggle { 
+        display: flex; 
+    }
+    
+    .btn-cta-nav {
+        /* No mobile, o botão Contato deve ter largura total */
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        width: 100%;
+    }
+}
+
+/* ------------------------------------------------------- */
+/* 3. BANNER COM GRADIENTE E ANIMAÇÃO */
+/* ------------------------------------------------------- */
+section { padding: 120px 5%; text-align: center; }
+
+.banner {
+  height: 60vh; 
+  background-image: url('img/Street-Billboard-1.jpg'); 
+  background-size: cover;
+  background-position: center center; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 70%);
+  z-index: 1;
+}
+
+.banner-text {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(2rem, 4.5vw, 3.2rem); 
+  text-transform: uppercase;
+  color: var(--branco);
+  max-width: 80%;
+  animation: fadeInUp 1s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.artes-destaque {
+  text-align: center;
+  padding: 80px 0;
+  background: var(--preto-fundo, #0f0f0f);
+}
+
+.artes-destaque h2 {
+  font-size: 2rem;
+  color: var(--branco, #fff);
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+.carrossel-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 10px 0;
+}
+
+.carrossel-imagens {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  touch-action: none;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  user-select: none;
+  padding: 10px;
+  scrollbar-width: none; /* firefox */
+}
+.carrossel-imagens:active { cursor: grabbing; }
+
+.carrossel-imagens::-webkit-scrollbar { display: none; }
+
+.carrossel-imagens img {
+  min-width: 320px;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 20px;
+  filter: grayscale(100%);
+  transition: transform 0.28s ease, filter 0.28s ease, box-shadow 0.28s ease;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  scroll-snap-align: center;
+  flex-shrink: 0;
+}
+
+.carrossel-imagens img:hover {
+  filter: grayscale(0%) brightness(1.05);
+  transform: scale(1.05);
+  box-shadow: 0 0 20px var(--verde-acento, #00ff88);
+}
+
+/* responsividade */
+@media (max-width: 900px) {
+  .carrossel-imagens img { min-width: 260px; height: 340px; }
+}
+@media (max-width: 520px) {
+  .carrossel-imagens img { min-width: 220px; height: 300px; border-radius: 14px; }
+}
+
+/* ------------------------------------------------------- */
+/* 5. GALERIA 3D */
+/* ------------------------------------------------------- */
+.galeria-3d {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); 
+  gap: 25px;
+  max-width: 1200px; 
+  margin: 0 auto; 
+}
+
+.galeria-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: var(--fundo-dark); 
+  border: 1px solid #333;
+  transition: var(--transicao);
+  cursor: pointer;
+  padding-bottom: 55%;
+}
+
+.galeria-item:hover { transform: translateY(-5px); border-color: var(--verde-acento); box-shadow: var(--sombra-sutil); }
+
+.galeria-item img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  transition: var(--transicao);
+}
+
+.galeria-item:hover img { opacity: 1; }
+
+.galeria-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.75);
+  padding: 25px;
+  text-align: left;
+  transform: translateY(100%);
+  transition: transform 0.4s ease-out;
+}
+
+.galeria-item:hover .galeria-caption { transform: translateY(0); }
+
+.galeria-caption h3 { color: var(--bege-claro); font-weight: 700; font-size: 1.1rem; margin-bottom: 3px; }
+.galeria-caption p { font-size: 0.85rem; opacity: 0.85; line-height: 1.4; }
+
+/* ------------------------------------------------------- */
+/* 6. CASE STUDY PIG */
+/* ------------------------------------------------------- */
+.case-study-pig {
+  background: linear-gradient(135deg, #000000 0%, #1e1e1e 35%, #f9d71c 95%);
+  color: #fff;
+  padding: 120px 8%;
+  position: relative;
+  overflow: hidden;
+  font-family: var(--fonte-titulo);
+}
+
+.case-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 60px; max-width: 1200px; margin: 0 auto 100px; }
+
+.case-texto { flex: 1 1 480px; }
+.case-texto h2 { font-size: 2.3rem; color: #f9d71c; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 25px; }
+.case-texto .case-descricao { font-size: 1.1rem; line-height: 1.8; color: #eaeaea; margin-bottom: 40px; max-width: 580px; }
+
+.case-imagens { flex: 1 1 460px; display: flex; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap; }
+.pig-logo { width: 180px; filter: drop-shadow(0 0 20px rgba(255,255,255,0.25)); }
+.pig-flyer { width: 320px; border-radius: 12px; box-shadow: 0 10px 35px rgba(0,0,0,0.5); transition: transform 0.3s ease; }
+.pig-flyer:hover { transform: scale(1.03); }
+
+.btn.primary { background: linear-gradient(45deg, var(--verde-acento), #4a613a); color: var(--branco); text-decoration: none; font-weight: 700; padding: 14px 32px; border-radius: 8px; transition: var(--transicao); display: inline-block; }
+.btn.primary:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+
+.detalhes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 35px; max-width: 1200px; margin: 0 auto 80px; }
+.detalhe-item { background-color: #000; color: #eaeaea; border: 1px solid #0044ff; border-radius: 10px; padding: 35px; transition: border 0.3s ease, transform 0.3s ease; }
+.detalhe-item:hover { border-color: #f9d71c; transform: translateY(-6px); }
+.detalhe-item h3 { color: #f9d71c; font-size: 1.3rem; margin-bottom: 12px; }
+
+.case-quote { font-size: 1.2rem; color: #111; background: #fff; font-style: italic; font-weight: 600; max-width: 800px; margin: 0 auto; padding: 25px 35px; border-left: 6px solid #0044ff; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+
+/* ------------------------------------------------------- */
+/* 7. CONTATO E BOTÕES */
+/* ------------------------------------------------------- */
+.contato { background: var(--fundo-dark); padding: 100px 5%; }
+.contato h2 { color: var(--bege-claro); }
+
+.buttons { display: flex; justify-content: center; gap: 20px; margin-top: 40px; flex-wrap: wrap; }
+
+.btn { padding: 12px 30px; border-radius: 6px; font-weight: 700; letter-spacing: 1px; transition: var(--transicao); text-transform: uppercase; }
+
+.btn.primary { background: linear-gradient(45deg, var(--verde-acento), #4a613a); color: var(--branco); }
+.btn.primary:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+
+.btn.secondary { border: 1px solid var(--bege-claro); color: var(--bege-claro); background: transparent; }
+.btn.secondary:hover { background: linear-gradient(45deg, #ffe1d0, #fff5e0); color: var(--preto-base); box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+
+/* ------------------------------------------------------- */
+/* 8. MODAL LIGHTBOX */
+/* ------------------------------------------------------- */
+.modal { display: none; position: fixed; z-index: 2000; padding-top: 60px; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.95); opacity: 0; transition: opacity 0.3s ease-in-out; }
+.modal.open { display: block; opacity: 1; }
+
+.modal-content { margin: auto; display: block; width: 90%; max-width: 1000px; border-radius: 6px; box-shadow: var(--sombra-sutil); transform: scale(0.9); transition: transform 0.3s ease-in-out; }
+.modal.open .modal-content { transform: scale(1); }
+
+.modal-close { position: absolute; top: 15px; right: 35px; color: #fff; font-size: 40px; font-weight: bold; cursor: pointer; z-index: 2001; text-shadow: 0 0 5px rgba(0,0,0,0.9); transition: var(--transicao); }
+.modal-close:hover { color: var(--verde-acento); }
+
+#modal-caption { margin: 15px auto; display: block; width: 80%; max-width: 700px; text-align: center; color: #ccc; padding: 10px 0; font-size: 1.1rem; font-style: italic; }
+
+/* ------------------------------------------------------- */
+/* 9. ARTES EM DESTAQUE */
+/* ------------------------------------------------------- */
+.artes-destaque { padding: 100px 5%; text-align: center; }
+.artes-destaque h2 { font-size: 2.5rem; margin-bottom: 50px; color: var(--bege-claro); text-transform: uppercase; letter-spacing: 1px; }
+
+.grid-artes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+.grid-item { position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; box-shadow: var(--sombra-sutil); transition: transform 0.4s ease, box-shadow 0.4s ease; }
+.grid-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease, filter 0.4s ease; filter: grayscale(100%); }
+.grid-item:hover img { filter: grayscale(0%); transform: scale(1.05); }
+.grid-item::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.6), transparent); opacity: 0; transition: opacity 0.4s ease; }
+.grid-item:hover::after { opacity: 1; }
+
+/* ------------------------------------------------------- */
+/* 10. RESPONSIVIDADE (TELAS PEQUENAS) */
+/* ------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .case-hero { flex-direction: column; text-align: center; }
+  .case-texto { text-align: center; }
+  .case-imagens { flex-direction: column; gap: 25px; }
+  .pig-logo { width: 140px; }
+  .pig-flyer { width: 260px; }
+  .detalhes-grid { gap: 25px; }
+}
+
+@media (max-width: 900px) {
+  .navbar { padding: 10px 5%; }
+  .navbar-logo img { height: 45px; }
+  .navbar-links { display: none; flex-direction: column; gap: 20px; background: rgba(0,0,0,0.95); position: absolute; top: 100%; left: 0; width: 100%; padding: 15px 0; }
+  .navbar-links.active { display: flex; }
+  .navbar-toggle { display: flex; }
+
+  section { padding: 80px 5%; }
+  .carrossel-imagens img { min-width: 90vw; height: 350px; }
+  .galeria-3d { grid-template-columns: 1fr; }
+  .case-study-pig { padding: 80px 5%; }
+  .buttons { flex-direction: column; gap: 15px; }
+  .btn { width: 100%; }
+  .grid-artes { grid-template-columns: 1fr; gap: 20px; }
+}
